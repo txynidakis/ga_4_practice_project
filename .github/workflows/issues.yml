@@ -1,0 +1,20 @@
+name: Issue Tracker
+
+on:
+  issues:
+    types: [opened, edited, closed]
+
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print issue details
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          NUMBER: ${{ github.event.issue.number }}
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          echo "Issue #$NUMBER was triggered: $TITLE"
+          echo "Issue URL: ${{ github.event.issue.html_url }}"
+          echo "Issue Body: $BODY"
